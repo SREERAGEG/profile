@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sreerag EG — Python Backend, Distributed Automation &amp; Platform Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Sreerag EG — Python Backend, Distributed Automation & Platform Engineer specializing in FastAPI, AWS SQS/ECS, Playwright, LLM AST tooling, and HIPAA-compliant microservices."
+  />
+  <meta
+    name="keywords"
+    content="Sreerag EG, Python Backend Engineer, Distributed Systems, Automation Architect, SDET, FastAPI, Django, AWS ECS, AWS SQS, Playwright, LLM Agents"
+  />
+  <meta name="author" content="Sreerag EG" />
+  <meta name="theme-color" content="#080C14" />
+
+  <!-- OpenGraph / Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sreerag EG — Python Backend &amp; Distributed Automation Engineer" />
+  <meta
+    property="og:description"
+    content="Architecting resilient FastAPI, AWS SQS/ECS, Playwright, and LLM-assisted automation infrastructure. 40% faster throughput across 233 production modules."
+  />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sreerag EG — Python Backend &amp; Distributed Automation Engineer" />
+  <meta
+    name="twitter:description"
+    content="Python Backend, Distributed Automation & Platform Engineer building high-throughput AWS, FastAPI, and Playwright systems."
+  />
+
+  <!-- Custom Favicon (SEG) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/seg-favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Compiled Static Stylesheet (Relative Path for GitHub Pages) -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-cyan-400/20 selection:text-cyan-200">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a
+    href="#main-content"
+    class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-sky-400 focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-semibold focus:text-slate-950 focus:outline-none"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Subtle Precision Telemetry Blueprint Grid & Ambient Lighting -->
+  <div class="telemetry-backdrop" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--mid"></div>
+  </div>
+
+  <!-- 1. Glassmorphic Sticky Header -->
+  <header id="site-header" class="sticky-header">
+    <div class="container-shell header-inner">
+      <a href="#top" class="brand-monogram" aria-label="Sreerag EG Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="font-mono text-sm font-semibold tracking-wider text-slate-50">
+          SEG <span class="text-sky-400">//</span> SREERAG EG
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#stack" class="nav-link">Stack</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="./assets/Sreerag_EG_Resume.pdf"
+          download="Sreerag_EG_Resume.pdf"
+          class="btn-resume hidden sm:inline-flex"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span>Download Resume</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="mobile-menu-btn lg:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer hidden lg:hidden" aria-label="Mobile navigation">
+      <nav class="container-shell flex flex-col gap-2 py-4">
+        <a href="#architecture" class="mobile-nav-link">01. Architecture</a>
+        <a href="#experience" class="mobile-nav-link">02. Experience</a>
+        <a href="#projects" class="mobile-nav-link">03. Projects</a>
+        <a href="#stack" class="mobile-nav-link">04. Stack</a>
+        <a href="#contact" class="mobile-nav-link">05. Contact</a>
+        <div class="pt-3 mt-2 border-t border-slate-800/80 flex flex-wrap gap-3 sm:hidden">
+          <a
+            href="./assets/Sreerag_EG_Resume.pdf"
+            download="Sreerag_EG_Resume.pdf"
+            class="btn-resume w-full justify-center"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+            <span>Download Resume (PDF)</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section (Above the Fold) -->
+    <section id="top" class="hero-section">
+      <div class="container-shell">
+        <div class="hero-content">
+          <!-- Live Status Badge -->
+          <div class="status-badge reveal">
+            <span class="status-pulse" aria-hidden="true">
+              <span class="status-pulse-ping"></span>
+              <span class="status-pulse-core"></span>
+            </span>
+            <span>AVAILABLE FOR BACKEND, PLATFORM &amp; AUTOMATION ROLES</span>
+          </div>
+
+          <!-- Bold Engineering Headline -->
+          <h1 class="hero-headline reveal" data-delay="60">
+            Python Backend &amp;
+            <span class="headline-accent">Distributed Automation</span>
+            Engineer.
+          </h1>
+
+          <!-- Concise 2-Sentence Engineering Pitch -->
+          <p class="hero-pitch reveal" data-delay="120">
+            Primary code author (73% of commits) and technical owner of production healthcare automation executing
+            across <strong class="text-slate-100 font-semibold">233 modules</strong> and <strong class="text-slate-100 font-semibold">40+ payer portals</strong>.
+            I architect event-driven <strong class="text-slate-100 font-semibold">FastAPI, AWS SQS/ECS, Playwright,</strong> and
+            <strong class="text-slate-100 font-semibold">LLM-assisted</strong> pipelines engineered for strict HIPAA compliance and high-throughput scale.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="hero-actions reveal" data-delay="180">
+            <a href="#architecture" class="btn-primary">
+              <span>Explore System Architecture</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/sreerag-e-g/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/sreerageg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <button
+              type="button"
+              class="btn-secondary copy-email-btn"
+              data-email="sreerageg@gmail.com"
+              aria-label="Copy email address sreerageg@gmail.com"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span class="copy-email-label">Copy Email</span>
+            </button>
+          </div>
+
+          <!-- Impact Metrics Bar (3-Column) -->
+          <div class="metrics-bar reveal" data-delay="240" aria-label="Core production impact metrics">
+            <div class="metric-cell">
+              <div class="metric-header">
+                <span class="metric-value text-emerald-400">40%</span>
+                <span class="metric-chip">THROUGHPUT</span>
+              </div>
+              <div class="metric-title">Faster Claim Submission Throughput</div>
+              <div class="metric-sub">Sustaining 500+ weekly transactions &amp; 100+ daily runs</div>
+            </div>
+
+            <div class="metric-cell">
+              <div class="metric-header">
+                <span class="metric-value text-sky-400">4-Node</span>
+                <span class="metric-chip">AWS ECS + SQS</span>
+              </div>
+              <div class="metric-title">AWS ECS &amp; SQS Container Fleet</div>
+              <div class="metric-sub">3 worker containers + 1 FastAPI gateway across 4 queues</div>
+            </div>
+
+            <div class="metric-cell">
+              <div class="metric-header">
+                <span class="metric-value text-slate-50">End-to-End</span>
+                <span class="metric-chip">PLAYWRIGHT OOP</span>
+              </div>
+              <div class="metric-title">Selenium-to-Playwright Modernization</div>
+              <div class="metric-sub">233 modules · 40+ payer portals · -50% test failure rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive System Architecture Showcase -->
+    <section id="architecture" class="section-block" aria-labelledby="architecture-heading">
+      <div class="container-shell">
+        <div class="section-header reveal">
+          <div class="section-kicker">01 // SYSTEM ARCHITECTURE</div>
+          <div class="section-heading-row">
+            <div>
+              <h2 id="architecture-heading" class="section-title">
+                Distributed Healthcare Claim Automation Gateway
+              </h2>
+              <p class="section-subtitle">
+                Production architecture solely architected at Kalki Safalya Pvt. Ltd. (GetCopayHelp). Click or hover any layer to trace the live data flow and inspect engineering trade-offs.
+              </p>
+            </div>
+            <div class="arch-telemetry-pill">
+              <span class="emerald-dot" aria-hidden="true"></span>
+              <span>HIPAA PHI-MASKED PIPELINE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Architecture Container -->
+        <div class="arch-shell reveal" data-delay="80">
+          <!-- Interactive Topology Row -->
+          <div class="arch-diagram-wrap">
+            <div class="arch-toolbar">
+              <span class="font-mono text-xs text-slate-400">
+                TOPOLOGY // SELECT NODE TO INSPECT LAYER
+              </span>
+              <div class="arch-nav-controls">
+                <button id="arch-prev-btn" type="button" class="arch-step-btn" aria-label="Previous architecture layer">
+                  &larr; Prev
+                </button>
+                <span id="arch-step-counter" class="font-mono text-xs text-sky-400">01 / 05</span>
+                <button id="arch-next-btn" type="button" class="arch-step-btn" aria-label="Next architecture layer">
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- 5-Node Pipeline Topology -->
+            <div class="arch-pipeline" role="tablist" aria-label="Architecture pipeline layers">
+              <!-- Node 1 -->
+              <button
+                type="button"
+                role="tab"
+                id="arch-tab-0"
+                class="arch-node is-active is-path"
+                data-node-index="0"
+                aria-selected="true"
+                aria-controls="arch-inspector-panel"
+              >
+                <span class="arch-node-index">LAYER 01</span>
+                <span class="arch-node-title">FastAPI Ingestion Gateway</span>
+                <span class="arch-node-meta">1x ECS API Container · Pydantic</span>
+                <span class="arch-node-badge">100+ daily runs</span>
+              </button>
+
+              <div class="arch-connector is-active" data-connector-index="0" aria-hidden="true">
+                <svg class="connector-svg-h" viewBox="0 0 48 24" fill="none">
+                  <line x1="2" y1="12" x2="42" y2="12" class="connector-line" />
+                  <path d="M37 7L43 12L37 17" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle r="2.5" cy="12" class="connector-pulse" />
+                </svg>
+                <svg class="connector-svg-v" viewBox="0 0 24 32" fill="none">
+                  <line x1="12" y1="2" x2="12" y2="27" class="connector-line" />
+                  <path d="M7 22L12 28L17 22" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <!-- Node 2 -->
+              <button
+                type="button"
+                role="tab"
+                id="arch-tab-1"
+                class="arch-node"
+                data-node-index="1"
+                aria-selected="false"
+                aria-controls="arch-inspector-panel"
+              >
+                <span class="arch-node-index">LAYER 02</span>
+                <span class="arch-node-title">AWS SQS &amp; Priority Queues</span>
+                <span class="arch-node-meta">4 Celery/SQS Queues + DLQ</span>
+                <span class="arch-node-badge">Redis Locks</span>
+              </button>
+
+              <div class="arch-connector" data-connector-index="1" aria-hidden="true">
+                <svg class="connector-svg-h" viewBox="0 0 48 24" fill="none">
+                  <line x1="2" y1="12" x2="42" y2="12" class="connector-line" />
+                  <path d="M37 7L43 12L37 17" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle r="2.5" cy="12" class="connector-pulse" />
+                </svg>
+                <svg class="connector-svg-v" viewBox="0 0 24 32" fill="none">
+                  <line x1="12" y1="2" x2="12" y2="27" class="connector-line" />
+                  <path d="M7 22L12 28L17 22" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <!-- Node 3 -->
+              <button
+                type="button"
+                role="tab"
+                id="arch-tab-2"
+                class="arch-node"
+                data-node-index="2"
+                aria-selected="false"
+                aria-controls="arch-inspector-panel"
+              >
+                <span class="arch-node-index">LAYER 03</span>
+                <span class="arch-node-title">AWS ECS Docker Fleet</span>
+                <span class="arch-node-meta">3x Queue Worker Containers</span>
+                <span class="arch-node-badge">+40% throughput</span>
+              </button>
+
+              <div class="arch-connector" data-connector-index="2" aria-hidden="true">
+                <svg class="connector-svg-h" viewBox="0 0 48 24" fill="none">
+                  <line x1="2" y1="12" x2="42" y2="12" class="connector-line" />
+                  <path d="M37 7L43 12L37 17" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle r="2.5" cy="12" class="connector-pulse" />
+                </svg>
+                <svg class="connector-svg-v" viewBox="0 0 24 32" fill="none">
+                  <line x1="12" y1="2" x2="12" y2="27" class="connector-line" />
+                  <path d="M7 22L12 28L17 22" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <!-- Node 4 -->
+              <button
+                type="button"
+                role="tab"
+                id="arch-tab-3"
+                class="arch-node"
+                data-node-index="3"
+                aria-selected="false"
+                aria-controls="arch-inspector-panel"
+              >
+                <span class="arch-node-index">LAYER 04</span>
+                <span class="arch-node-title">Playwright + Pandas Engine</span>
+                <span class="arch-node-meta">233 Modules · 8 OOP Classes</span>
+                <span class="arch-node-badge">Email-OTP 2FA</span>
+              </button>
+
+              <div class="arch-connector" data-connector-index="3" aria-hidden="true">
+                <svg class="connector-svg-h" viewBox="0 0 48 24" fill="none">
+                  <line x1="2" y1="12" x2="42" y2="12" class="connector-line" />
+                  <path d="M37 7L43 12L37 17" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle r="2.5" cy="12" class="connector-pulse" />
+                </svg>
+                <svg class="connector-svg-v" viewBox="0 0 24 32" fill="none">
+                  <line x1="12" y1="2" x2="12" y2="27" class="connector-line" />
+                  <path d="M7 22L12 28L17 22" class="connector-arrow" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <!-- Node 5 -->
+              <button
+                type="button"
+                role="tab"
+                id="arch-tab-4"
+                class="arch-node"
+                data-node-index="4"
+                aria-selected="false"
+                aria-controls="arch-inspector-panel"
+              >
+                <span class="arch-node-index">LAYER 05</span>
+                <span class="arch-node-title">US Healthcare Portals</span>
+                <span class="arch-node-meta">40+ Payer &amp; Pharma Portals</span>
+                <span class="arch-node-badge">500+ txns / wk</span>
+              </button>
+            </div>
+
+            <!-- Cross-Cutting Reliability Strip -->
+            <div class="arch-crosscut">
+              <span class="crosscut-tag">Typed Error Registry (-30% maintenance)</span>
+              <span class="crosscut-tag">PHI Masking Middleware (0 PHI leaked)</span>
+              <span class="crosscut-tag">LLM AST Onboarding (3d &rarr; &lt;4h)</span>
+              <span class="crosscut-tag">GitHub Actions + Pytest Quality Gates</span>
+            </div>
+          </div>
+
+          <!-- Live Technical Inspection Panel -->
+          <div
+            id="arch-inspector-panel"
+            class="arch-inspector"
+            role="tabpanel"
+            aria-labelledby="arch-tab-0"
+            aria-live="polite"
+          >
+            <div class="inspector-head">
+              <div>
+                <div id="inspector-layer-code" class="font-mono text-xs font-semibold tracking-wider text-sky-400">
+                  LAYER 01 // INGRESS &amp; VALIDATION BOUNDARY
+                </div>
+                <h3 id="inspector-title" class="inspector-title">
+                  FastAPI Ingestion Gateway
+                </h3>
+              </div>
+              <div id="inspector-sla" class="inspector-metric-pill">
+                100+ Daily Runs · 1x ECS API Node
+              </div>
+            </div>
+
+            <p id="inspector-summary" class="inspector-summary">
+              High-concurrency ASGI ingress validating inbound claim, enrollment, and retrieval payloads via strict Pydantic schemas before non-blocking queue dispatch.
+            </p>
+
+            <div class="inspector-grid">
+              <div class="inspector-col">
+                <h4 class="inspector-subhead">
+                  <span class="subhead-dot bg-sky-400" aria-hidden="true"></span>
+                  Engineering Trade-offs
+                </h4>
+                <ul id="inspector-tradeoffs" class="inspector-list">
+                  <li>Dispatches HTTP 202 jobs asynchronously rather than blocking API threads during multi-minute insurance portal sessions.</li>
+                  <li>Routes payloads dynamically across 4 dedicated Celery/SQS queues based on operation type and priority.</li>
+                </ul>
+              </div>
+
+              <div class="inspector-col">
+                <h4 class="inspector-subhead">
+                  <span class="subhead-dot bg-emerald-400" aria-hidden="true"></span>
+                  Fault Tolerance &amp; Compliance
+                </h4>
+                <ul id="inspector-resilience" class="inspector-list">
+                  <li>Enforces typed PHI data maskers and middleware logging filters at the service boundary—guaranteeing zero PHI exposure in logs.</li>
+                  <li>OAuth 2.0 / JWT authorization and least-privilege IAM roles isolate external API access from worker state.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="inspector-footer">
+              <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Layer Stack:</span>
+              <div id="inspector-stack" class="tag-group">
+                <span class="tech-tag">Python 3.12</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Pydantic</span>
+                <span class="tech-tag">Uvicorn (ASGI)</span>
+                <span class="tech-tag">HIPAA PHI Masker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Engineering Experience Timeline -->
+    <section id="experience" class="section-block" aria-labelledby="experience-heading">
+      <div class="container-shell">
+        <div class="section-header reveal">
+          <div class="section-kicker">02 // PRODUCTION TRACK RECORD</div>
+          <h2 id="experience-heading" class="section-title">Engineering Experience</h2>
+          <p class="section-subtitle">
+            Ownership across distributed automation platforms, enterprise Django/React full-stack systems, and legacy framework modernization.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Role 1: Kalki Safalya / GetCopayHelp -->
+          <article class="timeline-item reveal" data-delay="60">
+            <div class="timeline-marker is-current" aria-hidden="true">
+              <span class="timeline-marker-core"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta-row">
+                <div>
+                  <div class="timeline-badges">
+                    <span class="badge-live">MAY 2025 – PRESENT</span>
+                    <span class="badge-mono">73% COMMIT OWNERSHIP</span>
+                  </div>
+                  <h3 class="timeline-role">
+                    Automation Platform Engineer / Backend Engineer
+                  </h3>
+                  <p class="timeline-company">
+                    GetCopayHelp &middot; <span class="text-slate-300">Kalki Safalya Pvt. Ltd. (Consulting)</span>
+                  </p>
+                </div>
+                <div class="timeline-impact-callout">
+                  <span class="font-mono text-lg font-bold text-emerald-400">+40%</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Throughput</span>
+                </div>
+              </div>
+
+              <ul class="timeline-bullets">
+                <li>
+                  <strong>Event-Driven Microservices Gateway:</strong> Solely architected and deployed a high-performance <strong>FastAPI</strong> gateway routing <strong>100+ daily runs</strong> across <strong>4 Celery/SQS queues</strong> into a containerized <strong>AWS ECS</strong> Docker fleet (3 queue worker containers + 1 API container), sustaining <strong>500+ weekly transactions</strong> with a <strong>40% throughput boost</strong>.
+                </li>
+                <li>
+                  <strong>Autonomous LLM Code-Generation Pipeline:</strong> Built <strong>2,100+ lines</strong> of Python LLM agent tooling (AST parsing, queue registration, API routing) translating recorded portal interactions into compliant modules—collapsing portal onboarding from <strong>3 days to under 4 hours</strong>.
+                </li>
+                <li>
+                  <strong>Core OOP Framework &amp; Error Registry:</strong> Architected the extensible OOP foundation powering <strong>233 automation modules</strong> across <strong>40+ payer and manufacturer portals</strong> (8 core workflow classes) and a centralized typed error registry cutting maintenance overhead by <strong>30%</strong>.
+                </li>
+                <li>
+                  <strong>2FA Automation &amp; HIPAA PHI Masking:</strong> Engineered a portal-agnostic automated email-OTP layer (watermark freshness, consume-once semantics) clearing Okta 2FA barriers unattended, plus service-boundary PHI maskers guaranteeing zero PHI leakage in logs.
+                </li>
+                <li>
+                  <strong>Structured Claim Extraction &amp; Reconciliation:</strong> Replaced brittle PDF OCR with schema-driven JSON extraction (canonical <code>ClaimRecord</code> envelope) cutting billing discrepancies by <strong>25%</strong>, and built <strong>Pandas</strong> reconciliation eliminating <strong>80+ manual hours monthly</strong>.
+                </li>
+                <li>
+                  <strong>Technical Leadership &amp; CI/CD:</strong> Primary code author (<strong>73% of commits</strong>); defined engineering standards, led mandatory PR code reviews, and managed <strong>GitHub Actions</strong> CI/CD pipelines with automated <code>pytest</code> and linting gates.
+                </li>
+              </ul>
+
+              <div class="tag-group mt-5">
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">AWS ECS &amp; SQS</span>
+                <span class="tech-tag">Celery</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">Python Playwright</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Redis</span>
+                <span class="tech-tag">LLM AST Tooling</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 2: Aspire Systems -->
+          <article class="timeline-item reveal" data-delay="120">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-marker-core"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta-row">
+                <div>
+                  <div class="timeline-badges">
+                    <span class="badge-period">NOV 2024 – MAY 2025</span>
+                  </div>
+                  <h3 class="timeline-role">Full Stack Developer (Intern)</h3>
+                  <p class="timeline-company">Aspire Systems</p>
+                </div>
+                <div class="timeline-impact-callout">
+                  <span class="font-mono text-lg font-bold text-sky-400">200+</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Users Onboarded</span>
+                </div>
+              </div>
+
+              <ul class="timeline-bullets">
+                <li>
+                  <strong>RESTful API Engineering &amp; Query Optimization:</strong> Developed and optimized <strong>12+ REST API endpoints</strong> with <strong>Python, Django, Django REST Framework (DRF), and MySQL</strong>, applying indexing and query profiling to improve response times by <strong>20%</strong>.
+                </li>
+                <li>
+                  <strong>ReactJS Frontend Integration:</strong> Built interactive UI workflows using ReactJS (functional components, custom hooks, state management) consuming authenticated REST JSON contracts.
+                </li>
+                <li>
+                  <strong>Enterprise Auth &amp; Agile Delivery:</strong> Implemented <strong>OAuth 2.0</strong> (including Google OAuth) and <strong>JWT</strong> validation flows onboarding <strong>200+ internal enterprise users</strong>; automated Swagger/OpenAPI docs and reviewed <strong>15+ PRs</strong> across 2-week Agile/Scrum sprints.
+                </li>
+              </ul>
+
+              <div class="tag-group mt-5">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Django &amp; DRF</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">ReactJS</span>
+                <span class="tech-tag">OAuth 2.0 / JWT</span>
+                <span class="tech-tag">Swagger / OpenAPI</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 3: Freelance -->
+          <article class="timeline-item reveal" data-delay="180">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-marker-core"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta-row">
+                <div>
+                  <div class="timeline-badges">
+                    <span class="badge-period">MAY 2024 – NOV 2024</span>
+                  </div>
+                  <h3 class="timeline-role">Freelance Python Developer (Automation &amp; Backend)</h3>
+                  <p class="timeline-company">Self-Employed</p>
+                </div>
+                <div class="timeline-impact-callout">
+                  <span class="font-mono text-lg font-bold text-emerald-400">-50%</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Failure Rate</span>
+                </div>
+              </div>
+
+              <ul class="timeline-bullets">
+                <li>
+                  <strong>Framework Modernization (POM &amp; Playwright):</strong> Refactored <strong>30+ legacy Selenium WebDriver scripts</strong> into modular Page Object Model (POM) and Python Playwright suites with reusable components and explicit wait strategies, cutting test failure rates by <strong>50%</strong>.
+                </li>
+                <li>
+                  <strong>Third-Party API Integration:</strong> Integrated external verification and enrichment REST APIs into client pipelines, accelerating end-to-end processing speed by <strong>15%</strong>.
+                </li>
+                <li>
+                  <strong>End-to-End Client Delivery:</strong> Owned specification discovery, architectural milestones, and production delivery directly with business stakeholders.
+                </li>
+              </ul>
+
+              <div class="tag-group mt-5">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Playwright</span>
+                <span class="tech-tag">Selenium WebDriver</span>
+                <span class="tech-tag">Page Object Model</span>
+                <span class="tech-tag">REST APIs</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Engineering Projects (Bento Grid) -->
+    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+      <div class="container-shell">
+        <div class="section-header reveal">
+          <div class="section-kicker">03 // SYSTEMS &amp; IMPLEMENTATIONS</div>
+          <h2 id="projects-heading" class="section-title">Featured Engineering Projects</h2>
+          <p class="section-subtitle">
+            Production distributed platforms, autonomous code-generation pipelines, resilient browser frameworks, and AI-enabled API services.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Project 1: Flagship Gateway (Spans 7/12 on lg) -->
+          <article class="bento-card bento-card--featured lg:col-span-7 reveal" data-delay="60">
+            <div class="bento-top">
+              <span class="project-index">PROJECT 01 // FLAGSHIP ARCHITECTURE</span>
+              <span class="metric-pill-emerald">40% FASTER THROUGHPUT</span>
+            </div>
+            <h3 class="project-title">Distributed Healthcare Claim Automation Gateway</h3>
+            <p class="project-desc">
+              Asynchronous microservices gateway and containerized worker pool executing high-concurrency healthcare copay and claim operations. Combines FastAPI request routing across 4 Celery/SQS queues with Redis distributed locks, idempotent DLQ retry semantics, Pandas validation, and least-privilege AWS ECS deployments monitored via CloudWatch.
+            </p>
+            <div class="project-specs">
+              <div class="spec-item">
+                <span class="spec-label">Container Fleet</span>
+                <span class="spec-val">3x Workers + 1x API (ECS)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Reliability</span>
+                <span class="spec-val">DLQ + Exponential Backoff</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Volume</span>
+                <span class="spec-val">500+ Weekly Transactions</span>
+              </div>
+            </div>
+            <div class="tag-group mt-auto pt-4">
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">AWS ECS</span>
+              <span class="tech-tag">AWS SQS</span>
+              <span class="tech-tag">Celery</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Playwright</span>
+              <span class="tech-tag">Pandas</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Agentic LLM Code-Gen (Spans 5/12 on lg) -->
+          <article class="bento-card lg:col-span-5 reveal" data-delay="100">
+            <div class="bento-top">
+              <span class="project-index">PROJECT 02 // AI TOOLING</span>
+              <span class="metric-pill-cyan">3D &rarr; &lt;4H ONBOARDING</span>
+            </div>
+            <h3 class="project-title">Agentic LLM Code-Generation &amp; AST Review Pipeline</h3>
+            <p class="project-desc">
+              2,100+ lines of autonomous Python AI agent tooling analyzing recorded portal interaction logs to synthesize framework-compliant automation modules. Enforces deterministic Pydantic output schemas, Python AST static analysis, and automated <code>pytest</code> quality gates before peer review.
+            </p>
+            <div class="tag-group mt-auto pt-4">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">OpenAI API</span>
+              <span class="tech-tag">Claude API</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">AST Analysis</span>
+              <span class="tech-tag">Pydantic</span>
+              <span class="tech-tag">Pytest</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Selenium to Playwright (Spans 6/12 on md/lg) -->
+          <article class="bento-card md:col-span-6 reveal" data-delay="140">
+            <div class="bento-top">
+              <span class="project-index">PROJECT 03 // MODERNIZATION</span>
+              <span class="metric-pill-emerald">-50% TEST FAILURES</span>
+            </div>
+            <h3 class="project-title">Enterprise Selenium-to-Playwright Migration Framework</h3>
+            <p class="project-desc">
+              Engineered the migration of brittle legacy Selenium WebDriver test and automation suites into high-reliability Python Playwright &amp; Page Object Model (POM) architectures built to handle stateful US healthcare portals, dynamic DOM hydration, and explicit wait determinism.
+            </p>
+            <div class="tag-group mt-auto pt-4">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Playwright</span>
+              <span class="tech-tag">Selenium WebDriver</span>
+              <span class="tech-tag">Pytest</span>
+              <span class="tech-tag">POM Architecture</span>
+            </div>
+          </article>
+
+          <!-- Project 4: Schema-Driven Extraction (Spans 6/12 on md/lg) -->
+          <article class="bento-card md:col-span-6 reveal" data-delay="180">
+            <div class="bento-top">
+              <span class="project-index">PROJECT 04 // DATA PIPELINE</span>
+              <span class="metric-pill-cyan">25+ HRS/WK SAVED</span>
+            </div>
+            <h3 class="project-title">Schema-Driven Healthcare Data Extraction Engine</h3>
+            <p class="project-desc">
+              Resilient data extraction and normalization engine converting unstructured web views and nested portal payloads into canonical schema-validated JSON records (<code>ClaimRecord</code>). Uses self-healing DOM selectors across 18+ high-traffic portals, cutting billing discrepancies by 25%.
+            </p>
+            <div class="tag-group mt-auto pt-4">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Playwright</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">JSON Schema</span>
+              <span class="tech-tag">AWS S3</span>
+              <span class="tech-tag">Pytest</span>
+            </div>
+          </article>
+
+          <!-- Project 5: Stateless Market Data Analysis API (Spans 6/12 on md/lg) -->
+          <article class="bento-card md:col-span-6 reveal" data-delay="220">
+            <div class="bento-top">
+              <span class="project-index">PROJECT 05 // AI BACKEND API</span>
+              <span class="metric-pill-cyan">STATELESS &amp; RATE-LIMITED</span>
+            </div>
+            <h3 class="project-title">Stateless Market Data Analysis API</h3>
+            <p class="project-desc">
+              Production-oriented FastAPI service powered by the Gemini API for structured market data analysis. Engineered with custom session-management contracts, request rate-limiting middleware, and deterministic JSON response validation for predictable client integration.
+            </p>
+            <div class="tag-group mt-auto pt-4">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Gemini API</span>
+              <span class="tech-tag">Session Middleware</span>
+              <span class="tech-tag">Rate Limiting</span>
+            </div>
+          </article>
+
+          <!-- Project 6: Agentic AI Capstone (Spans 6/12 on md/lg) -->
+          <article class="bento-card md:col-span-6 reveal" data-delay="260">
+            <div class="bento-top">
+              <span class="project-index">PROJECT 06 // GOOGLE &amp; KAGGLE</span>
+              <span class="metric-pill-emerald">INTENSIVE CAPSTONE</span>
+            </div>
+            <h3 class="project-title">Agentic AI Capstone &amp; Workflow Automation</h3>
+            <p class="project-desc">
+              Completed the Google &amp; Kaggle 5-Day AI Agents Intensive and engineered an applied agentic capstone demonstrating structured tool-calling, context memory, multi-step workflow orchestration, and responsible validation boundaries.
+            </p>
+            <div class="tag-group mt-auto pt-4">
+              <span class="tech-tag">Google &amp; Kaggle AI Agents</span>
+              <span class="tech-tag">Gemini API</span>
+              <span class="tech-tag">Agentic Workflows</span>
+              <span class="tech-tag">Tool Orchestration</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Categorized Technical Arsenal + Credentials -->
+    <section id="stack" class="section-block" aria-labelledby="stack-heading">
+      <div class="container-shell">
+        <div class="section-header reveal">
+          <div class="section-kicker">04 // TECHNICAL ARSENAL</div>
+          <h2 id="stack-heading" class="section-title">Production Stack &amp; Core Capabilities</h2>
+          <p class="section-subtitle">
+            Battle-tested tools across backend services, distributed messaging, browser orchestration, cloud infrastructure, and applied AI.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <!-- Domain 1 -->
+          <div class="stack-card reveal" data-delay="60">
+            <div class="stack-card-head">
+              <span class="stack-icon text-sky-400" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+                </svg>
+              </span>
+              <div>
+                <span class="font-mono text-[11px] text-sky-400">DOMAIN 01</span>
+                <h3 class="stack-title">Backend &amp; APIs</h3>
+              </div>
+            </div>
+            <p class="stack-caption">Asynchronous services, relational modeling, and distributed task orchestration.</p>
+            <div class="tag-group">
+              <span class="tech-tag">Python (3.9–3.12)</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">Django REST Framework</span>
+              <span class="tech-tag">Celery</span>
+              <span class="tech-tag">Pydantic</span>
+              <span class="tech-tag">SQLAlchemy</span>
+              <span class="tech-tag">ASGI / Uvicorn</span>
+              <span class="tech-tag">RESTful Design</span>
+              <span class="tech-tag">OAuth 2.0 / JWT</span>
+            </div>
+          </div>
+
+          <!-- Domain 2 -->
+          <div class="stack-card reveal" data-delay="100">
+            <div class="stack-card-head">
+              <span class="stack-icon text-emerald-400" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </span>
+              <div>
+                <span class="font-mono text-[11px] text-emerald-400">DOMAIN 02</span>
+                <h3 class="stack-title">Automation &amp; QA Engineering</h3>
+              </div>
+            </div>
+            <p class="stack-caption">Stateful portal execution, resilient selectors, and deterministic test suites.</p>
+            <div class="tag-group">
+              <span class="tech-tag">Playwright</span>
+              <span class="tech-tag">Selenium WebDriver</span>
+              <span class="tech-tag">Pytest</span>
+              <span class="tech-tag">Page Object Model</span>
+              <span class="tech-tag">Self-Healing Selectors</span>
+              <span class="tech-tag">Distributed Scraping</span>
+              <span class="tech-tag">Portal Orchestration</span>
+              <span class="tech-tag">Automated Email-OTP 2FA</span>
+            </div>
+          </div>
+
+          <!-- Domain 3 -->
+          <div class="stack-card reveal" data-delay="140">
+            <div class="stack-card-head">
+              <span class="stack-icon text-sky-400" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+              </span>
+              <div>
+                <span class="font-mono text-[11px] text-sky-400">DOMAIN 03</span>
+                <h3 class="stack-title">Cloud, Containers &amp; DevOps</h3>
+              </div>
+            </div>
+            <p class="stack-caption">Container fleets, least-privilege IAM, observability, and CI/CD quality gates.</p>
+            <div class="tag-group">
+              <span class="tech-tag">AWS ECS / Fargate</span>
+              <span class="tech-tag">AWS SQS</span>
+              <span class="tech-tag">AWS EC2 / S3 / Lambda</span>
+              <span class="tech-tag">CloudWatch &amp; IAM</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Git</span>
+              <span class="tech-tag">GitHub Actions</span>
+              <span class="tech-tag">Linux (Ubuntu)</span>
+            </div>
+          </div>
+
+          <!-- Domain 4 -->
+          <div class="stack-card reveal" data-delay="180">
+            <div class="stack-card-head">
+              <span class="stack-icon text-emerald-400" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </span>
+              <div>
+                <span class="font-mono text-[11px] text-emerald-400">DOMAIN 04</span>
+                <h3 class="stack-title">Data &amp; AI Integration</h3>
+              </div>
+            </div>
+            <p class="stack-caption">Schema-validated reconciliation, datastore tuning, and AST-verified AI agents.</p>
+            <div class="tag-group">
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">JSON Schema</span>
+              <span class="tech-tag">Gemini API</span>
+              <span class="tech-tag">OpenAI / Claude APIs</span>
+              <span class="tech-tag">Agentic AI &amp; AST</span>
+              <span class="tech-tag">HIPAA PHI Masking</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications Sub-Panel -->
+        <div class="credentials-panel reveal" data-delay="220">
+          <div class="cred-education">
+            <span class="font-mono text-xs font-semibold tracking-wider text-sky-400">EDUCATION // DEGREE</span>
+            <h3 class="cred-degree">B.Tech in Computer Science and Engineering</h3>
+            <p class="cred-school">
+              Christ College of Engineering &middot; <span class="font-mono text-emerald-400">CGPA: 7.85 / 10.0</span>
+            </p>
+          </div>
+          <div class="cred-certs">
+            <span class="font-mono text-xs font-semibold tracking-wider text-slate-400">VERIFIED CERTIFICATIONS</span>
+            <ul class="cert-list">
+              <li>5-Day AI Agents Intensive &amp; Capstone &mdash; Google &amp; Kaggle</li>
+              <li>Introduction to AI &mdash; Google via Coursera</li>
+              <li>AI For Everyone &mdash; DeepLearning.AI (Andrew Ng)</li>
+              <li>Python 101 for Data Science &mdash; IBM Developer Skills Network</li>
+              <li>Programming for Everybody (Python) &mdash; University of Michigan</li>
+              <li>Web Development Using Django &mdash; Dept. of CSE, Christ College of Engineering</li>
+              <li>Coding Skills (200-Hour NSQF) &mdash; ASAP &amp; NCVET</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact & Closing Call-to-Action -->
+    <section id="contact" class="section-block pb-20" aria-labelledby="contact-heading">
+      <div class="container-shell">
+        <div class="contact-card reveal">
+          <div class="contact-grid">
+            <div>
+              <div class="section-kicker">05 // INITIATE CONNECTION</div>
+              <h2 id="contact-heading" class="contact-title">
+                Ready to own backend services &amp; distributed automation at scale.
+              </h2>
+              <p class="contact-copy">
+                Targeting <strong>SDET, Automation Architect, and Python Backend / Platform Engineering</strong> roles.
+                Based in Thrissur, Kerala, India and open to opportunities in <strong>Remote, Bengaluru, Kochi, or Thiruvananthapuram</strong>.
+              </p>
+
+              <div class="contact-meta-chips">
+                <span class="meta-chip">
+                  <span class="emerald-dot" aria-hidden="true"></span>
+                  Remote &middot; Bengaluru &middot; Kochi &middot; Thiruvananthapuram
+                </span>
+                <span class="meta-chip">B.Tech CSE &middot; 7.85 CGPA</span>
+              </div>
+            </div>
+
+            <div class="contact-panel">
+              <div class="contact-row">
+                <span class="contact-label">EMAIL</span>
+                <div class="contact-value-group">
+                  <a href="mailto:sreerageg@gmail.com" class="contact-link font-mono">
+                    sreerageg@gmail.com
+                  </a>
+                  <button
+                    type="button"
+                    class="mini-copy-btn copy-email-btn"
+                    data-email="sreerageg@gmail.com"
+                    aria-label="Copy email sreerageg@gmail.com"
+                  >
+                    <span class="copy-email-label">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-label">PHONE</span>
+                <a href="tel:+919567870963" class="contact-link font-mono">
+                  +91 9567870963
+                </a>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-label">PROFILES</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <a
+                    href="https://www.linkedin.com/in/sreerag-e-g/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-secondary btn-compact"
+                  >
+                    LinkedIn &nearr;
+                  </a>
+                  <a
+                    href="https://github.com/sreerageg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-secondary btn-compact"
+                  >
+                    GitHub &nearr;
+                  </a>
+                  <a
+                    href="./assets/Sreerag_EG_Resume.pdf"
+                    download="Sreerag_EG_Resume.pdf"
+                    class="btn-primary btn-compact"
+                  >
+                    Resume PDF &darr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container-shell footer-inner">
+      <div class="font-mono text-xs text-slate-400">
+        <span class="text-slate-200 font-semibold">SEG // SREERAG EG</span>
+        <span class="mx-2 text-slate-600">|</span>
+        <span>Python Backend, Distributed Automation &amp; Platform Engineer</span>
+      </div>
+      <div class="font-mono text-xs text-slate-500 flex flex-wrap items-center gap-4">
+        <span>B.Tech CSE (Christ College of Engineering)</span>
+        <span class="text-slate-700">&bull;</span>
+        <a href="./assets/Sreerag_EG_Resume.pdf" download="Sreerag_EG_Resume.pdf" class="text-sky-400 hover:text-sky-300 transition-colors">
+          Sreerag_EG_Resume.pdf
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast-banner"
+    class="toast-banner"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <span class="emerald-dot" aria-hidden="true"></span>
+    <span id="toast-message" class="font-mono text-xs text-slate-100">Copied sreerageg@gmail.com to clipboard</span>
+  </div>
+
+  <!-- Modular Vanilla ES6 Script (Relative Path for GitHub Pages) -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
