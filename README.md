@@ -6,8 +6,8 @@ Static, zero-dependency portfolio website for **Sreerag EG** (Python Backend, Di
 - **Hero & Impact Telemetry:** Core positioning, live availability status, and verified production metrics (`40%` throughput improvement, `4-Node` AWS ECS/SQS fleet, `233` automation modules).
 - **Interactive System Architecture:** Click/hover node explorer for the **Distributed Healthcare Claim Automation Gateway** (`FastAPI -> AWS SQS -> AWS ECS Fleet -> Playwright + Pandas -> US Healthcare Portals`).
 - **Engineering Experience Timeline:** Production roles across **GetCopayHelp (Kalki Safalya Pvt. Ltd.)**, **Aspire Systems**, and freelance automation modernization.
-- **Featured Engineering Projects:** Bento grid highlighting distributed gateways, autonomous LLM AST code generation, Selenium-to-Playwright migration, schema-driven data extraction, and Gemini API systems.
-- **Technical Arsenal & Credentials:** Categorized engineering domains, B.Tech CSE degree, and verified certifications.
+- **Featured Engineering Projects:** Bento grid highlighting distributed gateways, autonomous LLM AST code generation, and Selenium-to-Playwright migration frameworks.
+- **Technical Arsenal & Education:** Categorized engineering domains and B.Tech CSE credential.
 - **Contact & Direct Resume Download:** One-click email copy (`sreerageg@gmail.com`), LinkedIn, GitHub, and downloadable PDF resume (`./assets/Sreerag_EG_Resume.pdf`).
 
 ## Deploying to GitHub Pages (3 Steps)

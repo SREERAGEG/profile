@@ -86,16 +86,66 @@ const ARCHITECTURE_LAYERS = [
   }
 ];
 
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+}
+
+async function closeTopLayer(element, mode = 'dialog') {
+  if (!element) return;
+  const isOpen = mode === 'dialog' ? element.open : element.matches(':popover-open');
+  if (!isOpen) return;
+
+  if (!supportsTopLayerExit()) {
+    element.setAttribute('data-closing', '');
+    const animations = element.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 400))
+      ]);
+    }
+    if (!element.hasAttribute('data-closing')) return;
+    element.removeAttribute('data-closing');
+  }
+
+  if (mode === 'dialog') {
+    if (element.open) element.close();
+  } else if (element.matches(':popover-open')) {
+    element.hidePopover();
+  }
+}
+
 function initScrollReveal() {
-  document.documentElement.classList.add('js-enabled');
-  const targets = Array.from(document.querySelectorAll('.reveal'));
+  const targets = Array.from(document.querySelectorAll('.section-block .reveal'));
   if (!targets.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
+  const supportsScrollTimeline = window.CSS?.supports?.(
+    '(animation-timeline: view()) and (animation-range: entry)'
+  );
+
+  // Native CSS scroll-driven reveals or reduced-motion static state need zero JS
+  if (prefersReducedMotion || supportsScrollTimeline || !('IntersectionObserver' in window)) {
     return;
   }
+
+  document.documentElement.classList.add('js-reveal-fallback');
 
   const revealElement = (el) => {
     if (el.classList.contains('is-visible')) return;
@@ -106,18 +156,11 @@ function initScrollReveal() {
     el.classList.add('is-visible');
   };
 
-  const revealInOrAboveViewport = () => {
-    targets.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight + 40) {
-        revealElement(el);
-      }
-    });
-  };
-
-  // Immediately reveal elements already within or above initial viewport
-  revealInOrAboveViewport();
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top <= window.innerHeight + 40) {
+      revealElement(el);
+    }
+  });
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -136,38 +179,64 @@ function initScrollReveal() {
       observer.observe(el);
     }
   });
-
-  window.addEventListener('scroll', revealInOrAboveViewport, { passive: true });
-  window.addEventListener('hashchange', () => setTimeout(revealInOrAboveViewport, 120));
 }
 
 function initMobileDrawer() {
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
-  const iconOpen = document.getElementById('menu-icon-open');
-  const iconClose = document.getElementById('menu-icon-close');
-  if (!toggleBtn || !drawer) return;
+  const closeBtn = document.getElementById('mobile-drawer-close');
+  const sheet = drawer?.querySelector('.mobile-drawer-sheet');
+  if (!toggleBtn || !drawer || !sheet) return;
 
-  const setOpen = (isOpen) => {
-    toggleBtn.setAttribute('aria-expanded', String(isOpen));
-    drawer.classList.toggle('hidden', !isOpen);
-    iconOpen?.classList.toggle('hidden', isOpen);
-    iconClose?.classList.toggle('hidden', !isOpen);
+  const openDrawer = () => {
+    if (drawer.open) return;
+    drawer.removeAttribute('data-closing');
+    drawer.showModal();
+    toggleBtn.setAttribute('aria-expanded', 'true');
+  };
+
+  const dismissDrawer = async () => {
+    await closeTopLayer(drawer, 'dialog');
+    toggleBtn.setAttribute('aria-expanded', 'false');
   };
 
   toggleBtn.addEventListener('click', () => {
-    const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-    setOpen(!expanded);
+    if (drawer.open) {
+      dismissDrawer();
+    } else {
+      openDrawer();
+    }
+  });
+
+  closeBtn?.addEventListener('click', () => dismissDrawer());
+
+  drawer.addEventListener('click', (event) => {
+    if (!sheet.contains(event.target)) {
+      dismissDrawer();
+    }
+  });
+
+  drawer.addEventListener('cancel', (event) => {
+    if (event.cancelable) {
+      event.preventDefault();
+      dismissDrawer();
+    }
+  });
+
+  drawer.addEventListener('close', () => {
+    toggleBtn.setAttribute('aria-expanded', 'false');
   });
 
   drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
+    link.addEventListener('click', () => {
+      dismissDrawer();
+    });
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      toggleBtn.focus();
+  const desktopQuery = window.matchMedia('(min-width: 1024px)');
+  desktopQuery.addEventListener('change', (event) => {
+    if (event.matches && drawer.open) {
+      drawer.close();
     }
   });
 }
@@ -194,23 +263,23 @@ function initArchitectureExplorer() {
 
   const renderBullets = (listEl, items) => {
     if (!listEl) return;
-    listEl.innerHTML = '';
-    items.forEach((text) => {
+    const nodesToInsert = items.map((text) => {
       const li = document.createElement('li');
       li.textContent = text;
-      listEl.appendChild(li);
+      return li;
     });
+    listEl.replaceChildren(...nodesToInsert);
   };
 
   const renderStack = (containerEl, tags) => {
     if (!containerEl) return;
-    containerEl.innerHTML = '';
-    tags.forEach((tag) => {
+    const tagNodes = tags.map((tag) => {
       const span = document.createElement('span');
       span.className = 'tech-tag';
       span.textContent = tag;
-      containerEl.appendChild(span);
+      return span;
     });
+    containerEl.replaceChildren(...tagNodes);
   };
 
   const selectLayer = (index, { focusNode = false } = {}) => {
@@ -224,6 +293,7 @@ function initArchitectureExplorer() {
       node.classList.toggle('is-active', isSelected);
       node.classList.toggle('is-path', isAlongPath);
       node.setAttribute('aria-selected', String(isSelected));
+      node.setAttribute('tabindex', isSelected ? '0' : '-1');
     });
 
     connectors.forEach((conn, idx) => {
@@ -284,37 +354,87 @@ function initCopyEmail() {
   const toastMsg = document.getElementById('toast-message');
   if (!buttons.length) return;
 
+  const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+  const buttonTimers = new WeakMap();
   let toastTimer = null;
+  let lastAnnouncement = '';
 
-  const showToast = (message) => {
-    if (!toast || !toastMsg) return;
-    toastMsg.textContent = message;
-    toast.classList.add('is-visible');
+  const hideToast = async () => {
+    if (!toast) return;
+    if (supportsPopover) {
+      await closeTopLayer(toast, 'popover');
+    } else {
+      toast.classList.remove('is-visible');
+    }
+    if (toastMsg) toastMsg.textContent = '';
+  };
+
+  const scheduleToastDismiss = () => {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      toast.classList.remove('is-visible');
-    }, 2800);
+      if (toast?.matches(':focus-within, :hover')) {
+        scheduleToastDismiss();
+        return;
+      }
+      hideToast();
+    }, 3200);
+  };
+
+  const showToast = (rawMessage) => {
+    if (!toast || !toastMsg) return;
+    const message = rawMessage === lastAnnouncement ? `${rawMessage}\u00A0` : rawMessage;
+    lastAnnouncement = message;
+
+    toast.removeAttribute('data-closing');
+    if (supportsPopover) {
+      if (!toast.matches(':popover-open')) {
+        toast.showPopover();
+      }
+    } else {
+      toast.classList.add('is-visible');
+    }
+    toastMsg.textContent = '';
+    requestAnimationFrame(() => {
+      toastMsg.textContent = message;
+    });
+    scheduleToastDismiss();
+  };
+
+  toast?.addEventListener('focusout', () => {
+    if (toast.matches(':popover-open') || toast.classList.contains('is-visible')) {
+      scheduleToastDismiss();
+    }
+  });
+
+  if (!supportsPopover) {
+    document.getElementById('toast-close-btn')?.addEventListener('click', () => hideToast());
+  }
+
+  const legacyCopy = (text) => {
+    const previousFocus = document.activeElement;
+    const field = Object.assign(document.createElement('textarea'), { value: text });
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      previousFocus?.focus?.({ preventScroll: true });
+    }
   };
 
   const copyText = async (text) => {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        return legacyCopy(text);
+      }
     }
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    let ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } finally {
-      document.body.removeChild(textarea);
-    }
-    return ok;
+    return legacyCopy(text);
   };
 
   buttons.forEach((btn) => {
@@ -323,20 +443,29 @@ function initCopyEmail() {
 
     btn.addEventListener('click', async () => {
       const email = btn.dataset.email || 'sreerageg@gmail.com';
-      try {
-        await copyText(email);
-        if (labelEl) {
-          labelEl.textContent = 'Copied!';
-          btn.classList.add('is-copied');
-          setTimeout(() => {
-            labelEl.textContent = defaultLabel;
-            btn.classList.remove('is-copied');
-          }, 2000);
-        }
+      clearTimeout(buttonTimers.get(btn));
+      btn.removeAttribute('data-copied');
+      btn.removeAttribute('data-failed');
+
+      const copied = await copyText(email);
+      if (copied) {
+        btn.setAttribute('data-copied', '');
+        if (labelEl) labelEl.textContent = 'Copied!';
         showToast(`Copied ${email} to clipboard`);
-      } catch {
-        showToast(`Email: ${email}`);
+      } else {
+        btn.setAttribute('data-failed', '');
+        if (labelEl) labelEl.textContent = 'Copy failed';
+        showToast(`Copy failed — email: ${email}`);
       }
+
+      buttonTimers.set(
+        btn,
+        setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          btn.removeAttribute('data-failed');
+          if (labelEl) labelEl.textContent = defaultLabel;
+        }, 2200)
+      );
     });
   });
 }
@@ -356,6 +485,11 @@ function initActiveNavSpy() {
     navLinks.forEach((link) => {
       const matches = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('is-active', matches);
+      if (matches) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
   };
 

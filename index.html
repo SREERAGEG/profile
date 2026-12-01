@@ -13,6 +13,7 @@
     content="Sreerag EG, Python Backend Engineer, Distributed Systems, Automation Architect, SDET, FastAPI, Django, AWS ECS, AWS SQS, Playwright, LLM Agents"
   />
   <meta name="author" content="Sreerag EG" />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#080C14" />
 
   <!-- OpenGraph / Social Metadata -->
@@ -73,7 +74,7 @@
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="desktop-nav" aria-label="Primary navigation">
+      <nav class="desktop-nav" aria-label="Primary">
         <a href="#architecture" class="nav-link">Architecture</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
@@ -100,21 +101,36 @@
           class="mobile-menu-btn lg:hidden"
           aria-expanded="false"
           aria-controls="mobile-drawer"
-          aria-label="Toggle navigation menu"
+          aria-label="Open navigation menu"
         >
-          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
+  </header>
 
-    <!-- Mobile / Tablet Navigation Drawer -->
-    <div id="mobile-drawer" class="mobile-drawer hidden lg:hidden" aria-label="Mobile navigation">
-      <nav class="container-shell flex flex-col gap-2 py-4">
+  <!-- Top-Layer Mobile / Tablet Navigation Drawer -->
+  <dialog id="mobile-drawer" class="mobile-drawer lg:hidden" aria-label="Navigation menu">
+    <div class="mobile-drawer-sheet">
+      <div class="mobile-drawer-header">
+        <span class="font-mono text-xs font-semibold tracking-wider text-slate-300">
+          SEG <span class="text-sky-400">//</span> NAVIGATION
+        </span>
+        <button
+          id="mobile-drawer-close"
+          type="button"
+          class="mobile-menu-btn"
+          aria-label="Close navigation menu"
+          autofocus
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-2 py-4" aria-label="Mobile">
         <a href="#architecture" class="mobile-nav-link">01. Architecture</a>
         <a href="#experience" class="mobile-nav-link">02. Experience</a>
         <a href="#projects" class="mobile-nav-link">03. Projects</a>
@@ -134,119 +150,163 @@
         </div>
       </nav>
     </div>
-  </header>
+  </dialog>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- 2. Hero Section (Above the Fold) -->
     <section id="top" class="hero-section">
       <div class="container-shell">
-        <div class="hero-content">
-          <!-- Live Status Badge -->
-          <div class="status-badge reveal">
-            <span class="status-pulse" aria-hidden="true">
-              <span class="status-pulse-ping"></span>
-              <span class="status-pulse-core"></span>
-            </span>
-            <span>AVAILABLE FOR BACKEND, PLATFORM &amp; AUTOMATION ROLES</span>
+        <div class="hero-grid">
+          <div class="hero-content">
+            <!-- Live Status Badge -->
+            <div class="status-badge reveal">
+              <span class="status-pulse" aria-hidden="true">
+                <span class="status-pulse-ping"></span>
+                <span class="status-pulse-core"></span>
+              </span>
+              <span>AVAILABLE FOR BACKEND, PLATFORM &amp; AUTOMATION ROLES</span>
+            </div>
+
+            <!-- Bold Engineering Headline -->
+            <h1 class="hero-headline reveal" data-delay="60">
+              Python Backend &amp;
+              <span class="headline-accent">Distributed Automation</span>
+              Engineer.
+            </h1>
+
+            <!-- Concise 2-Sentence Engineering Pitch -->
+            <p class="hero-pitch reveal" data-delay="120">
+              Primary code author (73% of commits) and technical owner of production healthcare automation executing
+              across <strong class="text-slate-100 font-semibold">233 modules</strong> and <strong class="text-slate-100 font-semibold">40+ payer portals</strong>.
+              I architect event-driven <strong class="text-slate-100 font-semibold">FastAPI, AWS SQS/ECS, Playwright,</strong> and
+              <strong class="text-slate-100 font-semibold">LLM-assisted</strong> pipelines engineered for strict HIPAA compliance and high-throughput scale.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="hero-actions reveal" data-delay="180">
+              <a href="#architecture" class="btn-primary">
+                <span>Explore System Architecture</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/sreerag-e-g/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href="https://github.com/sreerageg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <button
+                type="button"
+                class="btn-secondary copy-email-btn"
+                data-email="sreerageg@gmail.com"
+              >
+                <svg class="icon-sm icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                </svg>
+                <svg class="icon-sm icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="copy-email-label">Copy Email</span>
+                <span class="sr-only"> (sreerageg@gmail.com)</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Bold Engineering Headline -->
-          <h1 class="hero-headline reveal" data-delay="60">
-            Python Backend &amp;
-            <span class="headline-accent">Distributed Automation</span>
-            Engineer.
-          </h1>
+          <!-- Production Telemetry Summary Panel (Desktop Balance) -->
+          <aside class="hero-telemetry-card reveal" data-delay="180" aria-label="Production telemetry overview">
+            <div class="telemetry-card-head">
+              <span class="font-mono text-xs font-semibold tracking-wider text-sky-400">
+                TELEMETRY // PRODUCTION PROFILE
+              </span>
+              <span class="telemetry-live-tag">
+                <span class="emerald-dot" aria-hidden="true"></span>
+                ACTIVE
+              </span>
+            </div>
+            <dl class="telemetry-kv-list">
+              <div class="telemetry-kv-row">
+                <dt>CODE_OWNERSHIP</dt>
+                <dd>~73% commits &middot; 233 modules</dd>
+              </div>
+              <div class="telemetry-kv-row">
+                <dt>PORTAL_FOOTPRINT</dt>
+                <dd>40+ US payer &amp; pharma portals</dd>
+              </div>
+              <div class="telemetry-kv-row">
+                <dt>ECS_CONTAINER_FLEET</dt>
+                <dd>3x SQS workers + 1x FastAPI API</dd>
+              </div>
+              <div class="telemetry-kv-row">
+                <dt>LLM_AST_PIPELINE</dt>
+                <dd>2,100+ LOC (3d &rarr; &lt;4h onboarding)</dd>
+              </div>
+              <div class="telemetry-kv-row">
+                <dt>SECURITY_BOUNDARY</dt>
+                <dd>HIPAA PHI masking &middot; 0 PHI leaked</dd>
+              </div>
+              <div class="telemetry-kv-row">
+                <dt>TARGET_LOCATIONS</dt>
+                <dd>Remote &middot; Bengaluru &middot; Kochi &middot; TVM</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
 
-          <!-- Concise 2-Sentence Engineering Pitch -->
-          <p class="hero-pitch reveal" data-delay="120">
-            Primary code author (73% of commits) and technical owner of production healthcare automation executing
-            across <strong class="text-slate-100 font-semibold">233 modules</strong> and <strong class="text-slate-100 font-semibold">40+ payer portals</strong>.
-            I architect event-driven <strong class="text-slate-100 font-semibold">FastAPI, AWS SQS/ECS, Playwright,</strong> and
-            <strong class="text-slate-100 font-semibold">LLM-assisted</strong> pipelines engineered for strict HIPAA compliance and high-throughput scale.
-          </p>
-
-          <!-- Action Buttons -->
-          <div class="hero-actions reveal" data-delay="180">
-            <a href="#architecture" class="btn-primary">
-              <span>Explore System Architecture</span>
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/sreerag-e-g/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href="https://github.com/sreerageg"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-              <span>GitHub</span>
-            </a>
-
-            <button
-              type="button"
-              class="btn-secondary copy-email-btn"
-              data-email="sreerageg@gmail.com"
-              aria-label="Copy email address sreerageg@gmail.com"
-            >
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-              <span class="copy-email-label">Copy Email</span>
-            </button>
+        <!-- Impact Metrics Bar (3-Column Full Width) -->
+        <div class="metrics-bar reveal" data-delay="240" aria-label="Core production impact metrics">
+          <div class="metric-cell">
+            <div class="metric-header">
+              <span class="metric-value text-emerald-400">40%</span>
+              <span class="metric-chip">THROUGHPUT</span>
+            </div>
+            <div class="metric-title">Faster Claim Submission Throughput</div>
+            <div class="metric-sub">Sustaining 500+ weekly transactions &amp; 100+ daily runs</div>
           </div>
 
-          <!-- Impact Metrics Bar (3-Column) -->
-          <div class="metrics-bar reveal" data-delay="240" aria-label="Core production impact metrics">
-            <div class="metric-cell">
-              <div class="metric-header">
-                <span class="metric-value text-emerald-400">40%</span>
-                <span class="metric-chip">THROUGHPUT</span>
-              </div>
-              <div class="metric-title">Faster Claim Submission Throughput</div>
-              <div class="metric-sub">Sustaining 500+ weekly transactions &amp; 100+ daily runs</div>
+          <div class="metric-cell">
+            <div class="metric-header">
+              <span class="metric-value text-sky-400">4-Node</span>
+              <span class="metric-chip">AWS ECS + SQS</span>
             </div>
+            <div class="metric-title">AWS ECS &amp; SQS Container Fleet</div>
+            <div class="metric-sub">3 worker containers + 1 FastAPI gateway across 4 queues</div>
+          </div>
 
-            <div class="metric-cell">
-              <div class="metric-header">
-                <span class="metric-value text-sky-400">4-Node</span>
-                <span class="metric-chip">AWS ECS + SQS</span>
-              </div>
-              <div class="metric-title">AWS ECS &amp; SQS Container Fleet</div>
-              <div class="metric-sub">3 worker containers + 1 FastAPI gateway across 4 queues</div>
+          <div class="metric-cell">
+            <div class="metric-header">
+              <span class="metric-value text-slate-50">End-to-End</span>
+              <span class="metric-chip">PLAYWRIGHT OOP</span>
             </div>
-
-            <div class="metric-cell">
-              <div class="metric-header">
-                <span class="metric-value text-slate-50">End-to-End</span>
-                <span class="metric-chip">PLAYWRIGHT OOP</span>
-              </div>
-              <div class="metric-title">Selenium-to-Playwright Modernization</div>
-              <div class="metric-sub">233 modules · 40+ payer portals · -50% test failure rate</div>
-            </div>
+            <div class="metric-title">Selenium-to-Playwright Modernization</div>
+            <div class="metric-sub">233 modules · 40+ payer portals · -50% test failure rate</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 3. Interactive System Architecture Showcase -->
-    <section id="architecture" class="section-block" aria-labelledby="architecture-heading">
+    <section id="architecture" class="section-block" tabindex="-1">
       <div class="container-shell">
         <div class="section-header reveal">
           <div class="section-kicker">01 // SYSTEM ARCHITECTURE</div>
@@ -295,7 +355,7 @@
                 class="arch-node is-active is-path"
                 data-node-index="0"
                 aria-selected="true"
-                aria-controls="arch-inspector-panel"
+                tabindex="0"
               >
                 <span class="arch-node-index">LAYER 01</span>
                 <span class="arch-node-title">FastAPI Ingestion Gateway</span>
@@ -323,7 +383,7 @@
                 class="arch-node"
                 data-node-index="1"
                 aria-selected="false"
-                aria-controls="arch-inspector-panel"
+                tabindex="-1"
               >
                 <span class="arch-node-index">LAYER 02</span>
                 <span class="arch-node-title">AWS SQS &amp; Priority Queues</span>
@@ -351,7 +411,7 @@
                 class="arch-node"
                 data-node-index="2"
                 aria-selected="false"
-                aria-controls="arch-inspector-panel"
+                tabindex="-1"
               >
                 <span class="arch-node-index">LAYER 03</span>
                 <span class="arch-node-title">AWS ECS Docker Fleet</span>
@@ -379,7 +439,7 @@
                 class="arch-node"
                 data-node-index="3"
                 aria-selected="false"
-                aria-controls="arch-inspector-panel"
+                tabindex="-1"
               >
                 <span class="arch-node-index">LAYER 04</span>
                 <span class="arch-node-title">Playwright + Pandas Engine</span>
@@ -407,7 +467,7 @@
                 class="arch-node"
                 data-node-index="4"
                 aria-selected="false"
-                aria-controls="arch-inspector-panel"
+                tabindex="-1"
               >
                 <span class="arch-node-index">LAYER 05</span>
                 <span class="arch-node-title">US Healthcare Portals</span>
@@ -491,7 +551,7 @@
     </section>
 
     <!-- 4. Engineering Experience Timeline -->
-    <section id="experience" class="section-block" aria-labelledby="experience-heading">
+    <section id="experience" class="section-block section-deferred" tabindex="-1">
       <div class="container-shell">
         <div class="section-header reveal">
           <div class="section-kicker">02 // PRODUCTION TRACK RECORD</div>
@@ -650,13 +710,13 @@
     </section>
 
     <!-- 5. Featured Engineering Projects (Bento Grid) -->
-    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+    <section id="projects" class="section-block section-deferred" tabindex="-1">
       <div class="container-shell">
         <div class="section-header reveal">
           <div class="section-kicker">03 // SYSTEMS &amp; IMPLEMENTATIONS</div>
           <h2 id="projects-heading" class="section-title">Featured Engineering Projects</h2>
           <p class="section-subtitle">
-            Production distributed platforms, autonomous code-generation pipelines, resilient browser frameworks, and AI-enabled API services.
+            Production distributed platforms, autonomous code-generation pipelines, and resilient browser modernization frameworks.
           </p>
         </div>
 
@@ -719,8 +779,8 @@
             </div>
           </article>
 
-          <!-- Project 3: Selenium to Playwright (Spans 6/12 on md/lg) -->
-          <article class="bento-card md:col-span-6 reveal" data-delay="140">
+          <!-- Project 3: Selenium to Playwright (Full width Row 2) -->
+          <article class="bento-card reveal" data-delay="140">
             <div class="bento-top">
               <span class="project-index">PROJECT 03 // MODERNIZATION</span>
               <span class="metric-pill-emerald">-50% TEST FAILURES</span>
@@ -737,69 +797,12 @@
               <span class="tech-tag">POM Architecture</span>
             </div>
           </article>
-
-          <!-- Project 4: Schema-Driven Extraction (Spans 6/12 on md/lg) -->
-          <article class="bento-card md:col-span-6 reveal" data-delay="180">
-            <div class="bento-top">
-              <span class="project-index">PROJECT 04 // DATA PIPELINE</span>
-              <span class="metric-pill-cyan">25+ HRS/WK SAVED</span>
-            </div>
-            <h3 class="project-title">Schema-Driven Healthcare Data Extraction Engine</h3>
-            <p class="project-desc">
-              Resilient data extraction and normalization engine converting unstructured web views and nested portal payloads into canonical schema-validated JSON records (<code>ClaimRecord</code>). Uses self-healing DOM selectors across 18+ high-traffic portals, cutting billing discrepancies by 25%.
-            </p>
-            <div class="tag-group mt-auto pt-4">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Playwright</span>
-              <span class="tech-tag">Pandas</span>
-              <span class="tech-tag">JSON Schema</span>
-              <span class="tech-tag">AWS S3</span>
-              <span class="tech-tag">Pytest</span>
-            </div>
-          </article>
-
-          <!-- Project 5: Stateless Market Data Analysis API (Spans 6/12 on md/lg) -->
-          <article class="bento-card md:col-span-6 reveal" data-delay="220">
-            <div class="bento-top">
-              <span class="project-index">PROJECT 05 // AI BACKEND API</span>
-              <span class="metric-pill-cyan">STATELESS &amp; RATE-LIMITED</span>
-            </div>
-            <h3 class="project-title">Stateless Market Data Analysis API</h3>
-            <p class="project-desc">
-              Production-oriented FastAPI service powered by the Gemini API for structured market data analysis. Engineered with custom session-management contracts, request rate-limiting middleware, and deterministic JSON response validation for predictable client integration.
-            </p>
-            <div class="tag-group mt-auto pt-4">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">FastAPI</span>
-              <span class="tech-tag">Gemini API</span>
-              <span class="tech-tag">Session Middleware</span>
-              <span class="tech-tag">Rate Limiting</span>
-            </div>
-          </article>
-
-          <!-- Project 6: Agentic AI Capstone (Spans 6/12 on md/lg) -->
-          <article class="bento-card md:col-span-6 reveal" data-delay="260">
-            <div class="bento-top">
-              <span class="project-index">PROJECT 06 // GOOGLE &amp; KAGGLE</span>
-              <span class="metric-pill-emerald">INTENSIVE CAPSTONE</span>
-            </div>
-            <h3 class="project-title">Agentic AI Capstone &amp; Workflow Automation</h3>
-            <p class="project-desc">
-              Completed the Google &amp; Kaggle 5-Day AI Agents Intensive and engineered an applied agentic capstone demonstrating structured tool-calling, context memory, multi-step workflow orchestration, and responsible validation boundaries.
-            </p>
-            <div class="tag-group mt-auto pt-4">
-              <span class="tech-tag">Google &amp; Kaggle AI Agents</span>
-              <span class="tech-tag">Gemini API</span>
-              <span class="tech-tag">Agentic Workflows</span>
-              <span class="tech-tag">Tool Orchestration</span>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- 6. Categorized Technical Arsenal + Credentials -->
-    <section id="stack" class="section-block" aria-labelledby="stack-heading">
+    <section id="stack" class="section-block section-deferred" tabindex="-1">
       <div class="container-shell">
         <div class="section-header reveal">
           <div class="section-kicker">04 // TECHNICAL ARSENAL</div>
@@ -918,33 +921,20 @@
           </div>
         </div>
 
-        <!-- Education & Certifications Sub-Panel -->
+        <!-- Education Panel -->
         <div class="credentials-panel reveal" data-delay="220">
           <div class="cred-education">
             <span class="font-mono text-xs font-semibold tracking-wider text-sky-400">EDUCATION // DEGREE</span>
             <h3 class="cred-degree">B.Tech in Computer Science and Engineering</h3>
-            <p class="cred-school">
-              Christ College of Engineering &middot; <span class="font-mono text-emerald-400">CGPA: 7.85 / 10.0</span>
-            </p>
+            <p class="cred-school">Christ College of Engineering</p>
           </div>
-          <div class="cred-certs">
-            <span class="font-mono text-xs font-semibold tracking-wider text-slate-400">VERIFIED CERTIFICATIONS</span>
-            <ul class="cert-list">
-              <li>5-Day AI Agents Intensive &amp; Capstone &mdash; Google &amp; Kaggle</li>
-              <li>Introduction to AI &mdash; Google via Coursera</li>
-              <li>AI For Everyone &mdash; DeepLearning.AI (Andrew Ng)</li>
-              <li>Python 101 for Data Science &mdash; IBM Developer Skills Network</li>
-              <li>Programming for Everybody (Python) &mdash; University of Michigan</li>
-              <li>Web Development Using Django &mdash; Dept. of CSE, Christ College of Engineering</li>
-              <li>Coding Skills (200-Hour NSQF) &mdash; ASAP &amp; NCVET</li>
-            </ul>
-          </div>
+          <div class="metric-pill-emerald">CGPA: 7.85 / 10.0</div>
         </div>
       </div>
     </section>
 
     <!-- 7. Contact & Closing Call-to-Action -->
-    <section id="contact" class="section-block pb-20" aria-labelledby="contact-heading">
+    <section id="contact" class="section-block section-deferred pb-20" tabindex="-1">
       <div class="container-shell">
         <div class="contact-card reveal">
           <div class="contact-grid">
@@ -978,9 +968,16 @@
                     type="button"
                     class="mini-copy-btn copy-email-btn"
                     data-email="sreerageg@gmail.com"
-                    aria-label="Copy email sreerageg@gmail.com"
                   >
+                    <svg class="icon-sm icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                    <svg class="icon-sm icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
                     <span class="copy-email-label">Copy</span>
+                    <span class="sr-only"> email sreerageg@gmail.com</span>
                   </button>
                 </div>
               </div>
@@ -1028,7 +1025,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer section-deferred">
     <div class="container-shell footer-inner">
       <div class="font-mono text-xs text-slate-400">
         <span class="text-slate-200 font-semibold">SEG // SREERAG EG</span>
@@ -1045,16 +1042,31 @@
     </div>
   </footer>
 
-  <!-- Toast Notification -->
-  <div
-    id="toast-banner"
-    class="toast-banner"
-    role="status"
-    aria-live="polite"
-    aria-atomic="true"
-  >
-    <span class="emerald-dot" aria-hidden="true"></span>
-    <span id="toast-message" class="font-mono text-xs text-slate-100">Copied sreerageg@gmail.com to clipboard</span>
+  <!-- Top-Layer Toast Notification Region -->
+  <div class="toast-region" role="region" aria-label="Notifications">
+    <div
+      id="toast-banner"
+      class="toast-banner"
+      popover="manual"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <span class="emerald-dot" aria-hidden="true"></span>
+      <span id="toast-message" class="font-mono text-xs text-slate-100"></span>
+      <button
+        id="toast-close-btn"
+        type="button"
+        class="toast-close-btn"
+        popovertarget="toast-banner"
+        popovertargetaction="hide"
+        aria-label="Dismiss notification"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- Modular Vanilla ES6 Script (Relative Path for GitHub Pages) -->
